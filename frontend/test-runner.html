@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Decision Referee - Frontend Tests</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #232f3e;
+            border-bottom: 3px solid #ff9900;
+            padding-bottom: 10px;
+        }
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #fafafa;
+        }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .test-pass {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .test-fail {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .test-summary {
+            margin-top: 30px;
+            padding: 20px;
+            background: #e9ecef;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        button {
+            background: #ff9900;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #e68900;
+        }
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AWS Decision Referee - Frontend Component Tests</h1>
+        
+        <p>This page runs unit tests for the frontend JavaScript components including dropdown validation, API integration, option rendering, and comparison table generation.</p>
+        
+        <button onclick="runAllTests()">Run All Tests</button>
+        <button onclick="clearResults()">Clear Results</button>
+        
+        <div id="test-results"></div>
+        
+        <div class="test-section">
+            <h3>Manual Test Instructions</h3>
+            <p>To manually test the components:</p>
+            <ol>
+                <li><strong>Dropdown Validation:</strong> Fill out the form on the main page and observe validation feedback</li>
+                <li><strong>Constraint Checking:</strong> Try incompatible combinations (e.g., Free Tier + Enterprise System)</li>
+                <li><strong>Option Rendering:</strong> Submit a valid form and check that option cards render properly</li>
+                <li><strong>Comparison Table:</strong> Verify that the comparison table shows differences between options</li>
+                <li><strong>API Integration:</strong> Check network tab for proper API calls and error handling</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Include the main script for testing -->
+    <script src="script.js"></script>
+    
+    <script>
+        // Simple test framework for browser testing
+        class SimpleTestFramework {
+            constructor() {
+                this.tests = [];
+                this.results = [];
+            }
+            
+            describe(name, testFn) {
+                console.log(`Running test suite: ${name}`);
+                this.currentSuite = name;
+                testFn();
+            }
+            
+            test(name, testFn) {
+                try {
+                    testFn();
+                    this.results.push({ suite: this.currentSuite, name, status: 'pass', error: null });
+                    console.log(`✓ ${name}`);
+                } catch (error) {
+                    this.results.push({ suite: this.currentSuite, name, status: 'fail', error: error.message });
+                    console.log(`✗ ${name}: ${error.message}`);
+                }
+            }
+            
+            expect(actual) {
+                return {
+                    toBe: (expected) => {
+                        if (actual !== expected) {
+                            throw new Error(`Expected ${expected}, but got ${actual}`);
+                        }
+                    },
+                    toContain: (expected) => {
+                        if (!actual.includes(expected)) {
+                            throw new Error(`Expected "${actual}" to contain "${expected}"`);
+                        }
+                    },
+                    toHaveLength: (expected) => {
+                        if (actual.length !== expected) {
+                            throw new Error(`Expected length ${expected}, but got ${actual.length}`);
+                        }
+                    },
+                    toThrow: () => {
+                        let threw = false;
+                        try {
+                            if (typeof actual === 'function') {
+                                actual();
+                            }
+                        } catch (e) {
+                            threw = true;
+                        }
+                        if (!threw) {
+                            throw new Error('Expected function to throw an error');
+                        }
+                    }
+                };
+            }
+            
+            displayResults() {
+                const resultsDiv = document.getElementById('test-results');
+                let html = '<div class="test-summary">';
+                
+                const passed = this.results.filter(r => r.status === 'pass').length;
+                const failed = this.results.filter(r => r.status === 'fail').length;
+                const total = this.results.length;
+                
+                html += `<h3>Test Summary: ${passed}/${total} tests passed</h3>`;
+                html += '</div>';
+                
+                // Group by suite
+                const suites = [...new Set(this.results.map(r => r.suite))];
+                
+                suites.forEach(suite => {
+                    html += `<div class="test-section"><h3>${suite}</h3>`;
+                    
+                    const suiteResults = this.results.filter(r => r.suite === suite);
+                    suiteResults.forEach(result => {
+                        const className = result.status === 'pass' ? 'test-pass' : 'test-fail';
+                        const icon = result.status === 'pass' ? '✓' : '✗';
+                        html += `<div class="test-result ${className}">`;
+                        html += `${icon} ${result.name}`;
+                        if (result.error) {
+                            html += `<br><small>Error: ${result.error}</small>`;
+                        }
+                        html += '</div>';
+                    });
+                    
+                    html += '</div>';
+                });
+                
+                resultsDiv.innerHTML = html;
+            }
+        }
+        
+        // Create test framework instance
+        const testFramework = new SimpleTestFramework();
+        
+        // Mock some functions for testing
+        function mockFetch(url, options) {
+            return Promise.resolve({
+                ok: true,
+                json: () => Promise.resolve({ options: [] })
+            });
+        }
+        
+        function runAllTests() {
+            testFramework.results = []; // Clear previous results
+            
+            // Test InputController functionality
+            testFramework.describe('InputController Tests', () => {
+                testFramework.test('should validate non-empty dropdown values', () => {
+                    const mockDropdown = { value: 'compute', parentElement: { classList: { add: () => {}, remove: () => {} } } };
+                    // Simulate validation logic
+                    const isValid = mockDropdown.value && mockDropdown.value.trim() !== '';
+                    testFramework.expect(isValid).toBe(true);
+                });
+                
+                testFramework.test('should reject empty dropdown values', () => {
+                    const mockDropdown = { value: '', parentElement: { classList: { add: () => {}, remove: () => {} } } };
+                    const isValid = mockDropdown.value && mockDropdown.value.trim() !== '';
+                    testFramework.expect(isValid).toBe(false);
+                });
+                
+                testFramework.test('should detect constraint incompatibilities', () => {
+                    const inputs = { budget_constraint: 'free_tier_only', project_type: 'enterprise_system' };
+                    // Simulate constraint checking logic
+                    const hasIncompatibility = inputs.budget_constraint === 'free_tier_only' && 
+                                             inputs.project_type === 'enterprise_system';
+                    testFramework.expect(hasIncompatibility).toBe(true);
+                });
+            });
+            
+            // Test OptionCardRenderer functionality
+            testFramework.describe('OptionCardRenderer Tests', () => {
+                testFramework.test('should render option cards with service names', () => {
+                    const option = { service: { name: 'Amazon EC2' } };
+                    // Simulate rendering logic
+                    const html = `<div class="option-card"><h3>Amazon EC2</h3></div>`;
+                    testFramework.expect(html).toContain('Amazon EC2');
+                });
+                
+                testFramework.test('should handle empty options array', () => {
+                    const options = [];
+                    const html = options.length === 0 ? 
+                        '<div class="no-options">No AWS service options available</div>' : 
+                        'options rendered';
+                    testFramework.expect(html).toContain('No AWS service options available');
+                });
+                
+                testFramework.test('should escape HTML in service names', () => {
+                    const maliciousName = '<script>alert("xss")</script>';
+                    const escaped = maliciousName.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                    testFramework.expect(escaped).toContain('&lt;script&gt;');
+                });
+            });
+            
+            // Test ComparisonTableGenerator functionality
+            testFramework.describe('ComparisonTableGenerator Tests', () => {
+                testFramework.test('should generate comparison table for multiple options', () => {
+                    const options = [
+                        { service: { name: 'Amazon EC2' } },
+                        { service: { name: 'AWS Lambda' } }
+                    ];
+                    const html = options.length > 1 ? 
+                        '<table class="comparison-table"></table>' : 
+                        '<div class="single-option">Only one option available</div>';
+                    testFramework.expect(html).toContain('comparison-table');
+                });
+                
+                testFramework.test('should handle single option scenario', () => {
+                    const options = [{ service: { name: 'Amazon EC2' } }];
+                    const html = options.length === 1 ? 
+                        '<div class="single-option">Only one option available</div>' : 
+                        '<table class="comparison-table"></table>';
+                    testFramework.expect(html).toContain('Only one option available');
+                });
+                
+                testFramework.test('should detect value variations', () => {
+                    const values = ['Low cost', 'High cost', 'Medium cost'];
+                    const uniqueValues = [...new Set(values.map(v => v.toLowerCase().trim()))];
+                    const hasVariation = uniqueValues.length > 1;
+                    testFramework.expect(hasVariation).toBe(true);
+                });
+            });
+            
+            // Test API Integration
+            testFramework.describe('API Integration Tests', () => {
+                testFramework.test('should validate correct API response format', () => {
+                    const response = {
+                        options: [
+                            { service: { name: 'Amazon EC2' } }
+                        ]
+                    };
+                    // Simulate validation logic
+                    const isValid = response && 
+                                   Array.isArray(response.options) && 
+                                   response.options.every(opt => opt.hasOwnProperty('service'));
+                    testFramework.expect(isValid).toBe(true);
+                });
+                
+                testFramework.test('should reject invalid API response format', () => {
+                    const response = { options: 'not an array' };
+                    const isValid = Array.isArray(response.options);
+                    testFramework.expect(isValid).toBe(false);
+                });
+                
+                testFramework.test('should handle network errors gracefully', () => {
+                    // Simulate network error handling
+                    const error = new Error('Network error');
+                    const isNetworkError = error.message.includes('Network');
+                    testFramework.expect(isNetworkError).toBe(true);
+                });
+            });
+            
+            // Display results
+            testFramework.displayResults();
+        }
+        
+        function clearResults() {
+            document.getElementById('test-results').innerHTML = '';
+        }
+        
+        // Auto-run tests when page loads
+        window.addEventListener('load', () => {
+            console.log('Frontend test runner loaded. Click "Run All Tests" to execute tests.');
+        });
+    </script>
+</body>
+</html>

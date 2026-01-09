@@ -1,0 +1,143 @@
+{
+  "decision_engine": {
+    "total_tests": 3,
+    "successful_tests": 3,
+    "success_rate": 1.0,
+    "avg_processing_time": 0.0005787213643391927,
+    "median_processing_time": 0.0005991458892822266,
+    "max_processing_time": 0.0006248950958251953,
+    "min_processing_time": 0.0005121231079101562,
+    "p95_processing_time": 0.0006248950958251953,
+    "performance_acceptable": true,
+    "concurrent_performance": {
+      "total_concurrent_requests": 15,
+      "successful_concurrent_requests": 15,
+      "concurrent_success_rate": 1.0,
+      "total_concurrent_time": 0.01134181022644043,
+      "avg_concurrent_processing_time": 0.0024684270222981772,
+      "max_concurrent_processing_time": 0.003847837448120117,
+      "concurrent_throughput": 1322.5402030648925,
+      "concurrent_performance_acceptable": true
+    },
+    "avg_response_size_kb": 8.249348958333334,
+    "results": [
+      {
+        "test_case": 1,
+        "processing_time": 0.0005991458892822266,
+        "success": true,
+        "option_count": 2,
+        "has_comparison_matrix": true,
+        "has_steering_summary": true,
+        "response_size_kb": 7.29296875
+      },
+      {
+        "test_case": 2,
+        "processing_time": 0.0006248950958251953,
+        "success": true,
+        "option_count": 3,
+        "has_comparison_matrix": true,
+        "has_steering_summary": true,
+        "response_size_kb": 9.4189453125
+      },
+      {
+        "test_case": 3,
+        "processing_time": 0.0005121231079101562,
+        "success": true,
+        "option_count": 2,
+        "has_comparison_matrix": true,
+        "has_steering_summary": true,
+        "response_size_kb": 8.0361328125
+      }
+    ]
+  },
+  "caching": {
+    "cache_miss_time": 6.67572021484375e-06,
+    "cache_write_time": 1.5974044799804688e-05,
+    "cache_hit_time": 7.62939453125e-06,
+    "cache_hit_successful": true,
+    "avg_key_generation_time": 1.1794567108154297e-05,
+    "max_key_generation_time": 2.765655517578125e-05,
+    "caching_effective": false,
+    "performance_acceptable": true
+  },
+  "service_catalog": {
+    "initialization_time": 0.0004138946533203125,
+    "avg_service_lookup_time": 6.198883056640625e-07,
+    "max_service_lookup_time": 3.0994415283203125e-06,
+    "avg_domain_lookup_time": 5.563100179036459e-07,
+    "cache_initialized": true,
+    "cached_service_count": 16,
+    "cached_domain_count": 10,
+    "performance_acceptable": true
+  },
+  "aws_dataset": {
+    "total_services": 31,
+    "services_by_domain": {
+      "compute": 6,
+      "storage": 5,
+      "database": 6,
+      "networking": 5,
+      "security_iam": 5,
+      "application_architecture": 5,
+      "cost_optimization": 5,
+      "scalability_strategy": 5,
+      "reliability_dr": 5,
+      "migration_strategy": 3
+    },
+    "free_tier_services": 19,
+    "currency_score": 100.0,
+    "active_services": 31,
+    "deprecated_services": 0,
+    "avg_access_time": 3.3140182495117185e-07,
+    "max_access_time": 1.6689300537109375e-06,
+    "dataset_comprehensive": true,
+    "currency_acceptable": true,
+    "performance_acceptable": true
+  },
+  "input_processing": {
+    "avg_validation_time": 7.923444112141927e-05,
+    "max_validation_time": 9.632110595703125e-05,
+    "invalid_input_validation_time": 2.002716064453125e-05,
+    "all_valid_inputs_passed": true,
+    "invalid_input_rejected": true,
+    "performance_acceptable": true
+  },
+  "load_performance": {
+    "load_duration": 30.040552616119385,
+    "total_load_requests": 60,
+    "successful_load_requests": 60,
+    "load_success_rate": 1.0,
+    "load_throughput": 1.9973001418024763,
+    "avg_load_processing_time": 0.002124234040578206,
+    "max_load_processing_time": 0.005523204803466797,
+    "p95_load_processing_time": 0.004487097263336182,
+    "performance_degradation": 1.3752341769826983,
+    "load_performance_acceptable": false
+  },
+  "memory_performance": {
+    "cache_memory_mb": 8.392333984375e-05,
+    "memory_performance_acceptable": true,
+    "psutil_available": false,
+    "note": "Install psutil for detailed memory monitoring"
+  },
+  "assessment": {
+    "overall_status": "fail",
+    "component_status": {
+      "decision_engine": "pass",
+      "caching": "pass",
+      "service_catalog": "pass",
+      "aws_dataset": "pass",
+      "input_processing": "pass",
+      "load_performance": "fail",
+      "memory_performance": "pass"
+    },
+    "issues": [
+      "load_performance performance is below acceptable thresholds"
+    ],
+    "recommendations": [
+      "Improve caching effectiveness - cache hit rate is low",
+      "Investigate performance degradation under load",
+      "Install psutil for comprehensive memory monitoring"
+    ]
+  }
+}

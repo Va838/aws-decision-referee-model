@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Decision Referee</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AWS Decision Referee</h1>
+            <p>Make informed AWS architecture decisions through trade-off analysis</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2>Configure Your Requirements</h2>
+                <form id="decision-form">
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label for="decision-domain">Decision Domain</label>
+                            <select id="decision-domain" name="decision_domain" required>
+                                <option value="">Select domain...</option>
+                                <option value="compute">Compute</option>
+                                <option value="storage">Storage</option>
+                                <option value="database">Database</option>
+                                <option value="networking">Networking</option>
+                                <option value="security_iam">Security & IAM</option>
+                                <option value="application_architecture">Application Architecture</option>
+                                <option value="cost_optimization">Cost Optimization</option>
+                                <option value="scalability_strategy">Scalability Strategy</option>
+                                <option value="reliability_dr">Reliability & Disaster Recovery</option>
+                                <option value="migration_strategy">Migration Strategy</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="project-type">Project Type</label>
+                            <select id="project-type" name="project_type" required>
+                                <option value="">Select type...</option>
+                                <option value="student_project">Student Project</option>
+                                <option value="startup_mvp">Startup MVP</option>
+                                <option value="saas_application">SaaS Application</option>
+                                <option value="enterprise_system">Enterprise System</option>
+                                <option value="ai_ml_workload">AI/ML Workload</option>
+                                <option value="internal_tool">Internal Tool</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="budget-constraint">Budget Constraint</label>
+                            <select id="budget-constraint" name="budget_constraint" required>
+                                <option value="">Select budget...</option>
+                                <option value="free_tier_only">Free Tier Only</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="no_constraint">No Constraint</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="traffic-pattern">Traffic Pattern</label>
+                            <select id="traffic-pattern" name="traffic_pattern" required>
+                                <option value="">Select pattern...</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="spiky">Spiky</option>
+                                <option value="high">High</option>
+                                <option value="global">Global</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="skill-level">Team Skill Level</label>
+                            <select id="skill-level" name="team_skill_level" required>
+                                <option value="">Select level...</option>
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="latency-sensitivity">Latency Sensitivity</label>
+                            <select id="latency-sensitivity" name="latency_sensitivity" required>
+                                <option value="">Select sensitivity...</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="operational-preference">Operational Preference</label>
+                            <select id="operational-preference" name="operational_preference" required>
+                                <option value="">Select preference...</option>
+                                <option value="fully_managed">Fully Managed</option>
+                                <option value="some_operations_ok">Some Operations OK</option>
+                                <option value="full_control_required">Full Control Required</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="growth-expectation">Growth Expectation</label>
+                            <select id="growth-expectation" name="growth_expectation" required>
+                                <option value="">Select expectation...</option>
+                                <option value="stable">Stable</option>
+                                <option value="unpredictable">Unpredictable</option>
+                                <option value="rapid_growth">Rapid Growth</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="analyze-btn">Analyze Options</button>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="results-section" style="display: none;">
+                <!-- Loading State -->
+                <div id="loading-state" class="loading-state" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>Analyzing AWS options...</p>
+                </div>
+                
+                <!-- Error State -->
+                <div id="error-state" class="error-state" style="display: none;">
+                    <h3>Analysis Error</h3>
+                    <p id="error-message"></p>
+                    <button id="retry-btn" class="retry-button">Try Again</button>
+                </div>
+                
+                <!-- Success State -->
+                <div id="success-state" style="display: none;">
+                    <h2>AWS Service Options</h2>
+                    <div id="options-container" class="options-grid">
+                        <!-- Option cards will be dynamically generated here -->
+                    </div>
+                    
+                    <div class="comparison-section">
+                        <h3>Comparison Matrix</h3>
+                        <div id="comparison-container" class="comparison-wrapper">
+                            <!-- Comparison table will be dynamically generated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="steering-section">
+                        <h3>Decision Guidance</h3>
+                        <div id="steering-container" class="steering-wrapper">
+                            <!-- Steering summary will be dynamically generated here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
